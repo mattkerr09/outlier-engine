@@ -1,5 +1,7 @@
 # outlier-engine
 
+> Archived research code (April 2026). The shipping product is the Outlier Mac app at [outlier.host](https://outlier.host/?utm_source=outlier-engine-readme).
+
 Inference engine for [Outlier](https://outlier.host) ternary-quantized Mixture-of-Experts language models.
 
 **16.9 tokens/sec** on Apple M1 Ultra. Streaming output. One command.
@@ -22,9 +24,9 @@ Tokens stream to your terminal as they're generated. On Apple Silicon, the engin
 
 ## What is Outlier?
 
-Outlier runs large AI models on hardware you already own. A 36B-parameter model fits in ~10 GB RAM and scores 81.60% MMLU — exceeding its dense teacher.
+Outlier runs large AI models on hardware you already own. A 36B-parameter model fits in ~10 GB RAM and scores 81.60% on MMLU, higher than the dense model it started from.
 
-The trick: ternary quantization ({-1, 0, +1} weights at ~1.6 bits per parameter) combined with Mixture-of-Experts routing (only a fraction of the model activates per token). Result: frontier-quality AI that runs locally, forever, at $0/token.
+The trick: ternary quantization ({-1, 0, +1} weights at ~1.6 bits per parameter) combined with Mixture-of-Experts routing (only a fraction of the model activates per token). Result: large models that fit in the memory of one Mac and run with no per-token cost. For how a local model does next to a cloud model, see the [54-prompt test against Claude](https://outlier.host/data/outlier-vs-claude-54-prompt-benchmark/?utm_source=outlier-engine-readme). Claude was faster and stronger on the hardest work.
 
 ## Benchmarks
 
@@ -89,11 +91,11 @@ outlier-engine run Outlier-Ai/Outlier-10B "Hello" --device cpu
 
 ## Roadmap
 
-- [x] v0.1 — Load model, generate tokens, CLI
-- [x] v0.2 — MPS/GPU support, streaming, 6+ tok/s
-- [ ] v0.3 — SSD expert paging (40B on 16GB MacBook)
-- [ ] v0.4 — Optimized ternary kernels (target: 20+ tok/s)
-- [ ] v1.0 — Production ready, all backends, benchmarked vs llama.cpp
+- [x] v0.1: Load model, generate tokens, CLI
+- [x] v0.2: MPS/GPU support, streaming, 6+ tok/s
+- [ ] v0.3: SSD expert paging (40B on 16GB MacBook)
+- [ ] v0.4: Optimized ternary kernels (target: 20+ tok/s)
+- [ ] v1.0: Production ready, all backends, benchmarked vs llama.cpp
 
 ## Architecture
 
@@ -109,7 +111,7 @@ Response
 
 ## Paper
 
-[Outlier: Ternary-Quantized Mixture-of-Experts Language Models via Dense-Checkpoint Upcycling](https://outlier.host) — preprint
+[Outlier: Ternary-Quantized Mixture-of-Experts Language Models via Dense-Checkpoint Upcycling](https://outlier.host), preprint
 
 ## Patents
 
